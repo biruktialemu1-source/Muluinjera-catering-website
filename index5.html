@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mulu Injera & Catering</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --brown:#4b2e2b;
+  --cream:#faf7f2;
+  --gold:#c9a24d;
+  --dark:#2b2b2b;
+  --light-brown:#d9c7b8;
+}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+}
+
+header{
+  background:var(--brown);
+  color:white;
+  padding:15px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+header h1.logo{
+  margin:0;
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  font-size:1.8rem;
+  cursor:pointer;
+}
+
+nav{
+  display:flex;
+  gap:20px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  cursor:pointer;
+}
+
+nav a:hover{
+  text-decoration:underline;
+}
+
+#cart-icon{
+  cursor:pointer;
+  font-size:1.5rem;
+}
+
+#cart-count{
+  background:var(--gold);
+  color:white;
+  border-radius:50%;
+  padding:2px 6px;
+  font-size:0.9rem;
+  vertical-align:top;
+}
+
+section{
+  padding:50px 20px;
+  max-width:1200px;
+  margin:auto;
+  display:none; /* all sections hidden by default */
+}
+
+section.active{
+  display:block;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:var(--light-brown);
+  border-radius:12px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+button{
+  background:var(--gold);
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:25px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.qty{
+  width:60px;
+  margin-top:5px;
+}
+
+.cart{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+.hidden{display:none}
+
+input,select,textarea{
+  width:100%;
+  padding:8px;
+  margin:6px 0;
+  border-radius:5px;
+  border:1px solid var(--dark);
+}
+
+.about-us, .contact-us{
+  background:var(--light-brown);
+  padding:40px;
+  border-radius:12px;
+}
+
+.about-us h3, .about-us h2{
+  margin-top:20px;
+}
+
+footer{
+  background:var(--brown);
+  color:white;
+  padding:40px 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="logo" onclick="showSection('home')">Mulu Injera & Catering</h1>
+  <nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('about')">About Us</a>
+    <a onclick="showSection('contact')">Contact Us</a>
+  </nav>
+  <div id="cart-icon" onclick="scrollToCart()">
+    🛒 <span id="cart-count">0</span>
+  </div>
+</header>
+
+<!-- HOME SECTION -->
+<section id="home" class="active">
+  <h2>Injera</h2>
+  <div class="products" id="menu"></div>
+
+  <h2>Traditional Drinks</h2>
+  <div class="products" id="drinks"></div>
+
+  <h2>Bakery & Sides</h2>
+  <div class="products" id="bakery"></div>
+
+  <h2>Your Cart</h2>
+  <div class="cart" id="cart"></div>
+  <button onclick="showCheckout()">Checkout</button>
+
+  <section id="checkout" class="hidden">
+    <h2>Checkout</h2>
+
+    <label>Delivery or Pickup</label>
+    <select id="deliveryType" onchange="toggleAddress()">
+      <option value="pickup">Pickup</option>
+      <option value="delivery">Delivery</option>
+    </select>
+
+    <div id="addressBox" class="hidden">
+      <label>Delivery Address</label>
+      <input placeholder="Address">
+    </div>
+
+    <label>Payment Method</label>
+    <select id="payment">
+      <option>Credit Card</option>
+      <option>PayPal</option>
+    </select>
+
+    <div>
+      <input placeholder="Card Number">
+      <input placeholder="MM/YY">
+      <input placeholder="CVV">
+    </div>
+
+    <p id="total"></p>
+    <button>Place Order</button>
+  </section>
+
+  <h2>Request a Catering Quote</h2>
+  <input placeholder="Your Name">
+  <input placeholder="Email">
+  <input placeholder="Phone">
+  <select>
+    <option>Wedding</option>
+    <option>Graduation</option>
+    <option>Christening</option>
+    <option>Private Party</option>
+  </select>
+  <select>
+    <option>Buffet</option>
+    <option>Family Style</option>
+    <option>Drop-off</option>
+  </select>
+  <input placeholder="MM/DD/YYYY">
+  <input placeholder="Event Location">
+  <textarea placeholder="Additional notes"></textarea>
+  <button>Submit Request</button>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="about-us">
+  <h2>About Us</h2>
+  <h3>Our Mission</h3>
+  <p>Our mission is to bring the authentic flavors and warm hospitality of Ethiopia to communities across the United States. Rooted in the love and quality that started in our home kitchen, we strive to make every celebration unforgettable through delicious food and exceptional service.</p>
+
+  <h3>Our Values</h3>
+  <p>At Mulu Injera & Catering, we are guided by these core principles:</p>
+
+  <h3>1. Uncompromising Quality</h3>
+  <p>For us, quality is non-negotiable. From selecting the finest Teff to honoring the traditional fermentation process, we ensure every batch of Injera and every dish we cook meets the highest standards of taste and freshness.</p>
+
+  <h3>2. Authentic Heritage</h3>
+  <p>Our food reflects thousands of years of Ethiopian history and culture. Instead of taking shortcuts, we stick to time-honored recipes and traditional cooking methods to bring you the true "back-home" flavor.</p>
+
+  <h3>3. Family Spirit</h3>
+  <p>Because we started in our own home, we treat our customers like family, not just clients. Your milestones—whether a wedding, a graduation, or a holiday—are as important to us as they are to you. We serve your guests with the same care we give our own.</p>
+
+  <h3>4. Integrity & Transparency</h3>
+  <p>We believe in honest pricing, clear communication, and dependable service. The trust our community places in us is our most valuable asset, and we work hard every day to earn it.</p>
+
+  <h3>5. Community Connection</h3>
+  <p>We take pride in being a bridge between cultures. By sharing our traditional meals, we aim to bring the Ethiopian diaspora and the wider American community together around one table.</p>
+</section>
+
+<!-- CONTACT US -->
+<section id="contact" class="contact-us">
+  <h2>Contact Us</h2>
+  <p>Phone: 571-201-2842</p>
+  <p>Email: Wude.Liben@muluinjera.com</p>
+  <p>Address: 2233 Comingsoon Ave, Woodbridge, VA 22192</p>
+</section>
+
+<script>
+// NAVIGATION
+function showSection(sectionId){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(sectionId).classList.add('active');
+}
+
+// PRODUCTS DATA
+const items=[
+{name:"100% Brown Teff Injera", price:10},
+{name:"100% White Teff Injera", price:10},
+{name:"Mixed Grain Injera", price:6},
+{name:"Large Brown Teff Injera", price:10},
+{name:"Large White Teff Injera", price:10}
+];
+
+const drinks=[
+{name:"Tej (1L)",price:12.5},
+{name:"Tej (4L)",price:50},
+{name:"Tej (10L)",price:125},
+{name:"Tela (1L)",price:20},
+{name:"Tela (4L)",price:80},
+{name:"Tela (10L)",price:200}
+];
+
+const bakery=[
+{name:"Difo Dabo - Small",price:10},
+{name:"Difo Dabo - Medium",price:15},
+{name:"Difo Dabo - Large",price:20},
+{name:"Sambusa",price:4}
+];
+
+let cart=[];
+
+// Render products
+function renderProducts(list, id){
+  const el=document.getElementById(id);
+  el.innerHTML="";
+  list.forEach((item,index)=>{
+    el.innerHTML+=`
+      <div class="card">
+        <h3>${item.name}</h3>
+        <p>$${item.price}</p>
+        <input type="number" min="1" value="1" id="${id}-qty${index}" class="qty">
+        <button onclick="addItem(${index}, '${id}')">Add to Cart</button>
+      </div>
+    `;
+  });
+}
+
+// Cart functions
+function addItem(index, category){
+  const qtyInput=document.getElementById(`${category}-qty${index}`);
+  const qty=parseInt(qtyInput.value);
+  let product;
+  if(category==="menu") product=items[index];
+  else if(category==="drinks") product=drinks[index];
+  else if(category==="bakery") product=bakery[index];
+  cart.push({...product, qty});
+  renderCart();
+}
+
+function removeItem(idx){
+  cart.splice(idx,1);
+  renderCart();
+}
+
+function renderCart(){
+  const el=document.getElementById("cart");
+  el.innerHTML="";
+  let subtotal=0;
+  let totalItems=0;
+  cart.forEach((c,i)=>{
+    subtotal+=c.price*c.qty;
+    totalItems+=c.qty;
+    el.innerHTML+=`<p>${c.name} x ${c.qty} = $${(c.price*c.qty).toFixed(2)} <button onclick="removeItem(${i})">Remove</button></p>`;
+  });
+  const tax=subtotal*0.1;
+  const shipping=5;
+  const total=subtotal+tax+shipping;
+  document.getElementById("total").innerText=
+    `Subtotal: $${subtotal.toFixed(2)} | Tax: $${tax.toFixed(2)} | Shipping: $5 | Total: $${total.toFixed(2)}`;
+  document.getElementById("cart-count").innerText=totalItems;
+}
+
+function showCheckout(){document.getElementById("checkout").classList.remove("hidden");}
+function toggleAddress(){
+  const type=document.getElementById("deliveryType").value;
+  document.getElementById("addressBox").style.display=(type==="delivery")?"block":"none";
+}
+
+function scrollToCart(){document.getElementById("cart").scrollIntoView({behavior:"smooth"});}
+
+// Render all products
+renderProducts(items,"menu");
+renderProducts(drinks,"drinks");
+renderProducts(bakery,"bakery");
+</script>
+
+</body>
+</html>
